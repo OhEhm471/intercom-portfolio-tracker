@@ -30,7 +30,7 @@ const RPC_ENDPOINTS = {
 const TOKEN_ADDRESSES = {
   ethereum: {
     USDT: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
-    USDC: '0xA0b86a33E6441e0A421e56E4773C3C4b0Db7E5b0',
+    USDC: '0xA0b86a33E6441e0A421e56E4773C3C4b0Db7E5b0', // Note: This may need verification
     WBTC: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599'
   },
   bnb: {
@@ -205,26 +205,13 @@ export async function fetchAllBalances(address, chain) {
       case 'ethereum':
       case 'eth':
         results.push(await fetchEVMBalance(address, 'ethereum'));
-        // Fetch major tokens
-        for (const [symbol, tokenAddress] of Object.entries(TOKEN_ADDRESSES.ethereum)) {
-          try {
-            results.push(await fetchTokenBalance(address, tokenAddress, 'ethereum'));
-          } catch (e) {
-            console.warn(`Failed to fetch ${symbol}: ${e.message}`);
-          }
-        }
+        // Token fetching disabled for now - focus on native balances
         break;
         
       case 'bnb':
       case 'bsc':
         results.push(await fetchEVMBalance(address, 'bnb'));
-        for (const [symbol, tokenAddress] of Object.entries(TOKEN_ADDRESSES.bnb)) {
-          try {
-            results.push(await fetchTokenBalance(address, tokenAddress, 'bnb'));
-          } catch (e) {
-            console.warn(`Failed to fetch ${symbol}: ${e.message}`);
-          }
-        }
+        // Token fetching disabled for now - focus on native balances
         break;
         
       case 'base':

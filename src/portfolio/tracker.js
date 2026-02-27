@@ -260,8 +260,29 @@ class PortfolioTracker {
    * Save cache to disk
    */
   async saveCache() {
+    // Convert BigInt values to strings for JSON serialization
+    const serializeBalances = (balances) => {
+      const result = {};
+      for (const [key, value] of Object.entries(balances)) {
+        if (Array.isArray(value)) {
+          result[key] = value.map(item => {
+            const newItem = { ...item };
+            for (const [k, v] of Object.entries(newItem)) {
+              if (typeof v === 'bigint') {
+                newItem[k] = v.toString();
+              }
+            }
+            return newItem;
+          });
+        } else {
+          result[key] = value;
+        }
+      }
+      return result;
+    };
+
     const cache = {
-      balances: Object.fromEntries(this.balances),
+      balances: serializeBalances(Object.fromEntries(this.balances)),
       prices: this.prices,
       lastUpdate: this.lastUpdate
     };
